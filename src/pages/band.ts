@@ -8,6 +8,7 @@
 import { initChrome, qs } from '@/components'
 import { bandDescription, bandIntro, bandMembers } from '@/data'
 import { escapeHtml } from '@/lib/escape'
+import { instrumentIcon } from '@/lib/instruments'
 import { responsivePictureHtml, webpSrcset } from '@/lib/images'
 import { withBase } from '@/lib/url'
 import type { BandMember } from '@/types'
@@ -32,12 +33,15 @@ function memberCard(member: BandMember, index: number): string {
         // (w-28, full height via self-stretch), flush with the card
         // edge — overflow-hidden on the card clips the rounded
         // corners. The 400px variant covers ~3.5× retina screens.
+        // grayscale gives the portraits a uniform black-and-white
+        // look that matches the vintage aesthetic.
         sizes: '112px',
-        className: 'w-28 shrink-0 self-stretch object-cover',
+        className:
+          'w-28 shrink-0 self-stretch border-r-2 border-wine object-cover grayscale',
         objectPosition: member.photo.position,
       })
     : `<div
-          class="grid w-28 shrink-0 self-stretch place-items-center bg-gradient-to-br from-gold-pop to-rust font-marquee text-3xl text-ink"
+          class="grid w-28 shrink-0 self-stretch place-items-center border-r-2 border-wine bg-gradient-to-br from-gold-pop to-rust font-marquee text-3xl text-ink"
           aria-hidden="true"
         >
           ${initialsOf(member)}
@@ -45,11 +49,16 @@ function memberCard(member: BandMember, index: number): string {
 
   return `
     <article
-      class="group relative flex w-full cursor-pointer overflow-hidden rounded-lg border border-gold/40 bg-stage-soft text-left transition-colors hover:border-gold sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+      class="relative flex w-full cursor-pointer overflow-hidden rounded-lg border border-gold/40 bg-stage-soft text-left shadow-[6px_6px_0_rgba(143,48,41,0.55)] transition-colors hover:border-gold sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
     >
       ${photoHtml}
       <div class="min-w-0 self-center p-5">
-        <h3 class="font-display text-lg text-cream">
+        <!-- The instrument glyph doubles as the card's visual anchor —
+             about half the width of the text column. -->
+        <div class="text-gold" aria-hidden="true">
+          ${instrumentIcon(member.instrument, 'h-28 w-28')}
+        </div>
+        <h3 class="mt-3 font-display text-lg text-cream">
           <!-- The name button's ::after stretches over the whole card
                (after:absolute after:inset-0, the article is the
                positioning context) — clicking anywhere on the card hits
@@ -76,7 +85,6 @@ function memberCard(member: BandMember, index: number): string {
             ${escapeHtml(member.email)}
           </a>
         </p>
-        <p class="mt-3 text-xs uppercase tracking-[0.2em] text-gold/80 transition-colors group-hover:text-gold">Mehr erfahren</p>
       </div>
     </article>
   `
@@ -122,6 +130,7 @@ function openMemberModal(member: BandMember): void {
   const name = qs<HTMLElement>('.member-modal-name', modal)
   const description = qs<HTMLElement>('.member-modal-description', modal)
   const email = qs<HTMLElement>('.member-modal-email', modal)
+  const instrument = qs<HTMLElement>('.member-modal-instrument', modal)
 
   const picture = image.closest<HTMLPictureElement>('picture')
   if (member.photo) {
@@ -143,6 +152,10 @@ function openMemberModal(member: BandMember): void {
     initialsBox.textContent = initialsOf(member)
     source.srcset = ''
   }
+
+  // The instrument glyph — a size up from the card version, about
+  // half the width of the modal's text column.
+  instrument.innerHTML = instrumentIcon(member.instrument, 'mx-auto h-44 w-44')
 
   role.textContent = member.role
   name.textContent = member.name

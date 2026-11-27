@@ -94,7 +94,7 @@
              portrait as a full-bleed panel on the left, text on the
              right. -->
         <div
-          class="flex w-[min(40rem,90vw)] overflow-hidden rounded-lg border border-gold/60 bg-stage-soft text-left"
+          class="flex w-[min(40rem,90vw)] overflow-hidden rounded-lg border border-gold/60 bg-stage-soft text-left shadow-[8px_8px_0_rgba(143,48,41,0.55)]"
         >
           <!-- <picture> so the modal can also serve the WebP variants
                (srcset is set by band.ts when a member is opened).
@@ -108,7 +108,7 @@
               sizes="160px"
             />
             <img
-              class="member-modal-picture w-40 shrink-0 self-stretch object-cover"
+              class="member-modal-picture w-40 shrink-0 self-stretch border-r-2 border-wine object-cover grayscale"
               src=""
               alt=""
             />
@@ -117,14 +117,20 @@
                without a portrait — the big sibling of the grid card's
                placeholder panel. -->
           <div
-            class="member-modal-initials grid w-40 shrink-0 place-items-center self-stretch bg-gradient-to-br from-gold-pop to-rust font-marquee text-6xl text-ink"
+            class="member-modal-initials grid w-40 shrink-0 place-items-center self-stretch border-r-2 border-wine bg-gradient-to-br from-gold-pop to-rust font-marquee text-6xl text-ink"
             aria-hidden="true"
             hidden
           ></div>
           <div class="min-w-0 self-center p-6 text-center">
+            <!-- Instrument glyph, filled in by band.ts when a member
+                 is opened — the modal twin of the card's glyph. -->
+            <div
+              class="member-modal-instrument text-gold"
+              aria-hidden="true"
+            ></div>
             <h2
               id="member-modal-title"
-              class="font-display text-2xl text-cream"
+              class="mt-2 font-display text-2xl text-cream"
             >
               <span class="member-modal-role text-gold"></span>:
               <span class="member-modal-name"></span>

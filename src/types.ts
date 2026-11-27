@@ -9,12 +9,27 @@
 export type PageName =
   'home' | 'band' | 'termine' | 'kontakt' | 'videos' | 'galerie' | 'impressum'
 
+/**
+ * The instrument glyphs available in src/lib/instruments.ts — every
+ * member's `instrument` must be one of these keys.
+ */
+export type InstrumentKey =
+  | 'mic'
+  | 'guitar'
+  | 'saxophone'
+  | 'piano'
+  | 'trombone'
+  | 'double-bass'
+  | 'drums'
+
 /** One band member, as shown on the "Band" page. */
 export interface BandMember {
   name: string
   role: string
   /** Instrument or voice, e.g. "Gesang" or "Tenor Sax." */
   email: string
+  /** Which instrument glyph to show on the card and modal */
+  instrument: InstrumentKey
   /** Portrait photo of the member (optional), from public/images/mitglieder/ */
   photo?: MemberPhoto
   /** Short description of the member, shown in the detail modal */

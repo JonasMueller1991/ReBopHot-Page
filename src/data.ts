@@ -49,6 +49,7 @@ export const bandMembers: BandMember[] = [
     name: 'Ilse',
     role: 'Gesang',
     email: 'Ilse@ReBopHot.de',
+    instrument: 'mic',
     description: 'Eine kurze Vorstellung von Ilse folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/ilse.jpeg',
@@ -62,6 +63,7 @@ export const bandMembers: BandMember[] = [
     name: 'Jakob',
     role: 'Gesang + Gitarre',
     email: 'Jakob@ReBopHot.de',
+    instrument: 'guitar',
     description: 'Eine kurze Vorstellung von Jakob folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/jakob.jpeg',
@@ -75,6 +77,7 @@ export const bandMembers: BandMember[] = [
     name: 'Sounida',
     role: 'Gesang',
     email: 'Sounida@ReBopHot.de',
+    instrument: 'mic',
     description: 'Eine kurze Vorstellung von Sounida folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/sounida.jpeg',
@@ -88,6 +91,7 @@ export const bandMembers: BandMember[] = [
     name: 'Martin',
     role: 'Tenor Sax.',
     email: 'Martin@ReBopHot.de',
+    instrument: 'saxophone',
     description: 'Eine kurze Vorstellung von Martin folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/martin.jpeg',
@@ -101,6 +105,7 @@ export const bandMembers: BandMember[] = [
     name: 'Elisabeth',
     role: 'Klavier',
     email: 'Elisabeth@ReBopHot.de',
+    instrument: 'piano',
     description: 'Eine kurze Vorstellung von Elisabeth folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/elisabeth.jpeg',
@@ -114,6 +119,7 @@ export const bandMembers: BandMember[] = [
     name: 'Jonas',
     role: 'Alt Sax.',
     email: 'Jonas@ReBopHot.de',
+    instrument: 'saxophone',
     description: 'Eine kurze Vorstellung von Jonas folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/jonas.jpeg',
@@ -127,6 +133,7 @@ export const bandMembers: BandMember[] = [
     name: 'Anette',
     role: 'Bariton Sax.',
     email: 'Anette@ReBopHot.de',
+    instrument: 'saxophone',
     description: 'Eine kurze Vorstellung von Anette folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/anette.jpeg',
@@ -140,6 +147,7 @@ export const bandMembers: BandMember[] = [
     name: 'Mathias',
     role: 'Posaune',
     email: 'Mathias@ReBopHot.de',
+    instrument: 'trombone',
     description: 'Eine kurze Vorstellung von Mathias folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/mathias.jpeg',
@@ -153,6 +161,7 @@ export const bandMembers: BandMember[] = [
     name: 'Hans',
     role: 'Bass',
     email: 'Hans@ReBopHot.de',
+    instrument: 'double-bass',
     description: 'Eine kurze Vorstellung von Hans folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/hans.jpeg',
@@ -166,6 +175,7 @@ export const bandMembers: BandMember[] = [
     name: 'Heiko',
     role: 'Drums',
     email: 'Heiko@ReBopHot.de',
+    instrument: 'drums',
     description: 'Eine kurze Vorstellung von Heiko folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/heiko.jpeg',
