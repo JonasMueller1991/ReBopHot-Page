@@ -28,15 +28,16 @@ function memberCard(member: BandMember, index: number): string {
         alt: member.photo.alt,
         width: member.photo.width,
         height: member.photo.height,
-        // Displayed at 96×128px (h-32 w-24) on the card's left; the
-        // 400px variant also covers 4× retina screens at a fraction
-        // of the JPEG size.
-        sizes: '96px',
-        className: 'h-32 w-24 shrink-0 rounded-md object-cover',
+        // Full-bleed: the photo spans the card's whole left side
+        // (w-28, full height via self-stretch), flush with the card
+        // edge — overflow-hidden on the card clips the rounded
+        // corners. The 400px variant covers ~3.5× retina screens.
+        sizes: '112px',
+        className: 'w-28 shrink-0 self-stretch object-cover',
         objectPosition: member.photo.position,
       })
     : `<div
-          class="grid h-32 w-24 shrink-0 place-items-center rounded-md bg-gradient-to-br from-gold-pop to-rust font-marquee text-3xl text-ink"
+          class="grid w-28 shrink-0 self-stretch place-items-center bg-gradient-to-br from-gold-pop to-rust font-marquee text-3xl text-ink"
           aria-hidden="true"
         >
           ${initialsOf(member)}
@@ -44,10 +45,10 @@ function memberCard(member: BandMember, index: number): string {
 
   return `
     <article
-      class="group relative flex w-full cursor-pointer items-center gap-5 rounded-lg border border-gold/40 bg-stage-soft p-5 text-left transition-colors hover:border-gold sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+      class="group relative flex w-full cursor-pointer overflow-hidden rounded-lg border border-gold/40 bg-stage-soft text-left transition-colors hover:border-gold sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
     >
       ${photoHtml}
-      <div class="min-w-0">
+      <div class="min-w-0 self-center p-5">
         <h3 class="font-display text-lg text-cream">
           <!-- The name button's ::after stretches over the whole card
                (after:absolute after:inset-0, the article is the
@@ -132,6 +133,9 @@ function openMemberModal(member: BandMember): void {
     image.alt = member.photo.alt
     image.width = member.photo.width
     image.height = member.photo.height
+    // Same crop anchoring as on the grid card (relevant whenever the
+    // panel height is constrained — inert at natural aspect ratio).
+    image.style.objectPosition = member.photo.position ?? ''
   } else {
     // No portrait: show the big initials avatar instead of the picture.
     if (picture) picture.hidden = true

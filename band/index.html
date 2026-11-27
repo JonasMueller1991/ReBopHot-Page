@@ -90,52 +90,56 @@
         aria-labelledby="member-modal-title"
         hidden
       >
+        <!-- Horizontal card like the member cards in the grid: the
+             portrait as a full-bleed panel on the left, text on the
+             right. -->
         <div
-          class="w-[min(28rem,90vw)] rounded-lg border border-gold/60 bg-stage-soft p-6 text-center"
+          class="flex w-[min(40rem,90vw)] overflow-hidden rounded-lg border border-gold/60 bg-stage-soft text-left"
         >
           <!-- <picture> so the modal can also serve the WebP variants
-               (srcset is set by band.ts when a member is opened). The
-               portrait keeps its natural aspect ratio here — the full
-               photo, not the 3:4 card crop. Height-capped because the
-               2027 portraits are tall full-body shots (400×1200). -->
+               (srcset is set by band.ts when a member is opened).
+               Same full-bleed panel classes as the grid card's photo,
+               just wider (w-40). -->
           <picture>
             <source
               class="member-modal-source"
               type="image/webp"
               srcset=""
-              sizes="240px"
+              sizes="160px"
             />
             <img
-              class="member-modal-picture mx-auto max-h-[60vh] w-auto max-w-full rounded-lg border-2 border-gold bg-black/40"
+              class="member-modal-picture w-40 shrink-0 self-stretch object-cover"
               src=""
               alt=""
             />
           </picture>
           <!-- Initials avatar shown instead of the picture for members
                without a portrait — the big sibling of the grid card's
-               placeholder circle. -->
+               placeholder panel. -->
           <div
-            class="member-modal-initials mx-auto grid h-48 w-48 place-items-center rounded-full bg-gradient-to-br from-gold-pop to-rust font-marquee text-6xl text-ink"
+            class="member-modal-initials grid w-40 shrink-0 place-items-center self-stretch bg-gradient-to-br from-gold-pop to-rust font-marquee text-6xl text-ink"
             aria-hidden="true"
             hidden
           ></div>
-          <h2
-            id="member-modal-title"
-            class="mt-4 font-display text-2xl text-cream"
-          >
-            <span class="member-modal-role text-gold"></span>:
-            <span class="member-modal-name"></span>
-          </h2>
-          <p
-            class="member-modal-description mt-4 font-display leading-relaxed text-cream-dim"
-          ></p>
-          <p class="member-modal-email mt-4 text-sm"></p>
-          <button
-            type="button"
-            class="btn-retro-outline member-modal-close mt-6"
-          >
-            Schließen
-          </button>
+          <div class="min-w-0 self-center p-6 text-center">
+            <h2
+              id="member-modal-title"
+              class="font-display text-2xl text-cream"
+            >
+              <span class="member-modal-role text-gold"></span>:
+              <span class="member-modal-name"></span>
+            </h2>
+            <p
+              class="member-modal-description mt-4 font-display leading-relaxed text-cream-dim"
+            ></p>
+            <p class="member-modal-email mt-4 text-sm"></p>
+            <button
+              type="button"
+              class="btn-retro-outline member-modal-close mt-6"
+            >
+              Schließen
+            </button>
+          </div>
         </div>
       </div>
     </main>

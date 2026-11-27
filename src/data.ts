@@ -86,12 +86,12 @@ export const bandMembers: BandMember[] = [
   },
   {
     name: 'Martin',
-    role: 'Gesang + Tenor Sax.',
+    role: 'Tenor Sax.',
     email: 'Martin@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Martin folgt in Kürze.',
     photo: {
       src: '/images/mitglieder/martin.jpeg',
-      alt: 'Porträt von Martin (Gesang + Tenor Sax.)',
+      alt: 'Porträt von Martin (Tenor Sax.)',
       width: 400,
       height: 1200,
       position: '50% 12%',
