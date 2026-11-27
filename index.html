@@ -16,10 +16,10 @@
     <meta property="og:type" content="website" />
     <!-- og:image must be an ABSOLUTE URL — scrapers (WhatsApp,
          Facebook, …) do not resolve relative ones. The banner is the
-         PNG because some scrapers still do not understand WebP. -->
+         JPEG because some scrapers still do not understand WebP. -->
     <meta
       property="og:image"
-      content="https://jonasmueller1991.github.io/ReBopHot-Page/images/2026_banner.png"
+      content="https://jonasmueller1991.github.io/ReBopHot-Page/images/2027_banner.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -50,7 +50,7 @@
     <header id="site-header"></header>
 
     <main id="main-content">
-      <!-- ================= Hero: the 2026 band banner is the star ================= -->
+      <!-- ================= Hero: the 2027 band banner is the star ================= -->
       <section class="relative overflow-hidden border-b-2 border-gold/60">
         <!-- Slowly rotating starburst behind the banner:
              much larger than the photo so the rays fan out visibly
@@ -77,22 +77,22 @@
 
           <!-- WebP variants (generated at build time, see
                scripts/generate-image-variants.mjs) keep the hero under
-               ~200 KB on phones instead of 1.5 MB; the PNG stays as
+               ~200 KB on phones instead of ~500 KB; the JPEG stays as
                fallback. fetchpriority boosts the LCP image. -->
           <picture>
             <source
               type="image/webp"
               srcset="
-                /images/2026_banner-480.webp   480w,
-                /images/2026_banner-768.webp   768w,
-                /images/2026_banner-1024.webp 1024w,
-                /images/2026_banner-1536.webp 1536w
+                /images/2027_banner-480.webp   480w,
+                /images/2027_banner-768.webp   768w,
+                /images/2027_banner-1024.webp 1024w,
+                /images/2027_banner-1536.webp 1536w
               "
               sizes="(min-width: 720px) 672px, calc(100vw - 3rem)"
             />
             <img
-              src="/images/2026_banner.png"
-              alt="ReBop Hot &ndash; die Band, Bandbild 2026 mit ReBop-Hot-Schriftzug"
+              src="/images/2027_banner.jpg"
+              alt="ReBop Hot &ndash; die Band, Bandbild 2027 mit ReBop-Hot-Schriftzug"
               width="1536"
               height="1024"
               fetchpriority="high"
