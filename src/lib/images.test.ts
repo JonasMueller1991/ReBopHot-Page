@@ -17,21 +17,23 @@ describe('variantPath', () => {
 describe('webpSrcset', () => {
   it('lists all variants up to the intrinsic width, smallest first', () => {
     expect(webpSrcset('/images/band.jpg', 2000)).toBe(
-      '/images/band-480.webp 480w, /images/band-768.webp 768w, ' +
-        '/images/band-1024.webp 1024w, /images/band-1536.webp 1536w',
+      '/images/band-400.webp 400w, /images/band-480.webp 480w, ' +
+        '/images/band-768.webp 768w, /images/band-1024.webp 1024w, ' +
+        '/images/band-1536.webp 1536w',
     )
   })
 
   it('omits variants wider than the intrinsic size', () => {
-    // The member portraits are 480px wide: exactly one variant.
-    expect(webpSrcset('/images/mitglieder/ilse.png', 480)).toBe(
-      '/images/mitglieder/ilse-480.webp 480w',
+    // The member portraits are 400px wide: exactly one variant.
+    expect(webpSrcset('/images/mitglieder/ilse.jpeg', 400)).toBe(
+      '/images/mitglieder/ilse-400.webp 400w',
     )
   })
 
   it('never upscales: a small image gets the variants that fit', () => {
     expect(webpSrcset('/images/small.jpg', 800)).toBe(
-      '/images/small-480.webp 480w, /images/small-768.webp 768w',
+      '/images/small-400.webp 400w, /images/small-480.webp 480w, ' +
+        '/images/small-768.webp 768w',
     )
   })
 })

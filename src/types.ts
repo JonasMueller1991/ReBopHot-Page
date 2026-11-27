@@ -23,7 +23,7 @@ export interface BandMember {
 
 /** Portrait of a band member, served from public/images/mitglieder/. */
 export interface MemberPhoto {
-  /** Path as served by Vite, e.g. "/images/mitglieder/ilse.png" */
+  /** Path as served by Vite, e.g. "/images/mitglieder/ilse.jpeg" */
   src: string
   /** Accessible description of the portrait */
   alt: string

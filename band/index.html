@@ -96,16 +96,17 @@
           <!-- <picture> so the modal can also serve the WebP variants
                (srcset is set by band.ts when a member is opened). The
                portrait keeps its natural aspect ratio here — the full
-               photo, not the circular grid crop. -->
+               photo, not the 3:4 card crop. Height-capped because the
+               2027 portraits are tall full-body shots (400×1200). -->
           <picture>
             <source
               class="member-modal-source"
               type="image/webp"
               srcset=""
-              sizes="min(320px, 80vw)"
+              sizes="240px"
             />
             <img
-              class="member-modal-picture mx-auto w-[min(320px,80vw)] rounded-lg border-2 border-gold bg-black/40"
+              class="member-modal-picture mx-auto max-h-[60vh] w-auto max-w-full rounded-lg border-2 border-gold bg-black/40"
               src=""
               alt=""
             />

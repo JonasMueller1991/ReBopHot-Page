@@ -39,6 +39,10 @@ export const bandDescription = [
  * The members' short descriptions are shown in the detail modal when a
  * member card is clicked. They are placeholders for now — real texts
  * can be dropped in here one by one without any code change.
+ *
+ * The portraits are 400-px-wide full-body shots (Band-Shooting 2027);
+ * the `position` crop shows the face in the card's 3:4 window
+ * (see public/images/mitglieder/README.md for tuning).
  */
 export const bandMembers: BandMember[] = [
   {
@@ -47,11 +51,11 @@ export const bandMembers: BandMember[] = [
     email: 'Ilse@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Ilse folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/ilse.png',
+      src: '/images/mitglieder/ilse.jpeg',
       alt: 'Porträt von Ilse (Gesang)',
-      width: 480,
-      height: 753,
-      position: '50% 20%',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
     },
   },
   {
@@ -60,11 +64,11 @@ export const bandMembers: BandMember[] = [
     email: 'Jakob@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Jakob folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/jakob.png',
+      src: '/images/mitglieder/jakob.jpeg',
       alt: 'Porträt von Jakob (Gesang + Gitarre)',
-      width: 480,
-      height: 562,
-      position: '50% 20%',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
     },
   },
   {
@@ -72,8 +76,13 @@ export const bandMembers: BandMember[] = [
     role: 'Gesang',
     email: 'Sounida@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Sounida folgt in Kürze.',
-    // No portrait yet — the card and modal show the initials avatar
-    // placeholder until a photo is added here.
+    photo: {
+      src: '/images/mitglieder/sounida.jpeg',
+      alt: 'Porträt von Sounida (Gesang)',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
+    },
   },
   {
     name: 'Martin',
@@ -81,11 +90,11 @@ export const bandMembers: BandMember[] = [
     email: 'Martin@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Martin folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/martin.png',
+      src: '/images/mitglieder/martin.jpeg',
       alt: 'Porträt von Martin (Gesang + Tenor Sax.)',
-      width: 480,
-      height: 587,
-      position: '50% 20%',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
     },
   },
   {
@@ -94,11 +103,11 @@ export const bandMembers: BandMember[] = [
     email: 'Elisabeth@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Elisabeth folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/elisabeth.png',
+      src: '/images/mitglieder/elisabeth.jpeg',
       alt: 'Porträt von Elisabeth (Klavier)',
-      width: 480,
-      height: 593,
-      position: '50% 20%',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
     },
   },
   {
@@ -107,11 +116,11 @@ export const bandMembers: BandMember[] = [
     email: 'Jonas@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Jonas folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/jonas.png',
+      src: '/images/mitglieder/jonas.jpeg',
       alt: 'Porträt von Jonas (Es Alt Sax.)',
-      width: 480,
-      height: 724,
-      position: '50% 20%',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
     },
   },
   {
@@ -120,11 +129,11 @@ export const bandMembers: BandMember[] = [
     email: 'Anette@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Anette folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/anette.png',
+      src: '/images/mitglieder/anette.jpeg',
       alt: 'Porträt von Anette (Bariton Sax.)',
-      width: 480,
-      height: 698,
-      position: '50% 20%',
+      width: 400,
+      height: 1204,
+      position: '50% 12%',
     },
   },
   {
@@ -133,11 +142,11 @@ export const bandMembers: BandMember[] = [
     email: 'Mathias@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Mathias folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/mathias.png',
+      src: '/images/mitglieder/mathias.jpeg',
       alt: 'Porträt von Mathias (Posaune)',
-      width: 480,
-      height: 641,
-      position: '50% 20%',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
     },
   },
   {
@@ -146,11 +155,11 @@ export const bandMembers: BandMember[] = [
     email: 'Hans@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Hans folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/hans.png',
+      src: '/images/mitglieder/hans.jpeg',
       alt: 'Porträt von Hans (Bass)',
-      width: 480,
-      height: 591,
-      position: '50% 20%',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
     },
   },
   {
@@ -159,11 +168,11 @@ export const bandMembers: BandMember[] = [
     email: 'Heiko@ReBopHot.de',
     description: 'Eine kurze Vorstellung von Heiko folgt in Kürze.',
     photo: {
-      src: '/images/mitglieder/heiko.png',
+      src: '/images/mitglieder/heiko.jpeg',
       alt: 'Porträt von Heiko (Drums)',
-      width: 480,
-      height: 561,
-      position: '50% 20%',
+      width: 400,
+      height: 1200,
+      position: '50% 12%',
     },
   },
 ]

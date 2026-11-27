@@ -20,8 +20,9 @@ import { readdir, stat, unlink } from 'node:fs/promises'
 import { extname, join } from 'node:path'
 import sharp from 'sharp'
 
-/** The widths the markup can request — keep in sync with src/lib/images.ts. */
-export const VARIANT_WIDTHS = [480, 768, 1024, 1536]
+/** The widths the markup can request — keep in sync with src/lib/images.ts.
+ *  400 exists for narrow sources like the 400-px member portraits. */
+export const VARIANT_WIDTHS = [400, 480, 768, 1024, 1536]
 
 const IMAGES_DIR = new URL('../public/images/', import.meta.url).pathname
 const WEBP_QUALITY = 78

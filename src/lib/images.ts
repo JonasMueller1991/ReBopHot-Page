@@ -17,9 +17,10 @@ import { escapeHtml } from '@/lib/escape'
 /**
  * The widths a variant can have — keep in sync with
  * scripts/generate-image-variants.mjs (which only ever generates
- * variants that are not wider than the source).
+ * variants that are not wider than the source). 400 exists for
+ * narrow sources like the 400-px member portraits.
  */
-export const VARIANT_WIDTHS = [480, 768, 1024, 1536] as const
+export const VARIANT_WIDTHS = [400, 480, 768, 1024, 1536] as const
 
 /**
  * Path of one generated WebP variant:

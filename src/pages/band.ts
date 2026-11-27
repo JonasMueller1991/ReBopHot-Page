@@ -28,14 +28,15 @@ function memberCard(member: BandMember, index: number): string {
         alt: member.photo.alt,
         width: member.photo.width,
         height: member.photo.height,
-        // Displayed at 80×80px (h-20 w-20); the 480px variant also
-        // covers 2× retina screens at a fraction of the PNG size.
-        sizes: '80px',
-        className: 'mx-auto h-20 w-20 rounded-full object-cover',
+        // Displayed at 96×128px (h-32 w-24) on the card's left; the
+        // 400px variant also covers 4× retina screens at a fraction
+        // of the JPEG size.
+        sizes: '96px',
+        className: 'h-32 w-24 shrink-0 rounded-md object-cover',
         objectPosition: member.photo.position,
       })
     : `<div
-          class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-gold-pop to-rust font-marquee text-2xl text-ink"
+          class="grid h-32 w-24 shrink-0 place-items-center rounded-md bg-gradient-to-br from-gold-pop to-rust font-marquee text-3xl text-ink"
           aria-hidden="true"
         >
           ${initialsOf(member)}
@@ -43,37 +44,39 @@ function memberCard(member: BandMember, index: number): string {
 
   return `
     <article
-      class="group relative w-full cursor-pointer rounded-lg border border-gold/40 bg-stage-soft p-6 text-center transition-colors hover:border-gold sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(25%-1.125rem)]"
+      class="group relative flex w-full cursor-pointer items-center gap-5 rounded-lg border border-gold/40 bg-stage-soft p-5 text-left transition-colors hover:border-gold sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
     >
       ${photoHtml}
-      <h3 class="mt-4 font-display text-lg text-cream">
-        <!-- The name button's ::after stretches over the whole card
-             (after:absolute after:inset-0, the article is the
-             positioning context) — clicking anywhere on the card hits
-             the button. A real <button> (like the Galerie cards) gets
-             native Enter/Space support, unlike role="button" on the
-             article, which would also hide the email link from
-             screen readers ("children presentational"). -->
-        <button
-          type="button"
-          class="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          data-member-index="${index}"
-          aria-haspopup="dialog"
-        >
-          ${escapeHtml(member.role)}: ${escapeHtml(member.name)}
-        </button>
-      </h3>
-      <p class="mt-1 text-sm">
-        <!-- relative z-10 keeps the link clickable above the button's
-             stretched ::after overlay -->
-        <a
-          class="relative z-10 text-gold transition-colors hover:text-cream"
-          href="mailto:${escapeHtml(member.email)}"
-        >
-          ${escapeHtml(member.email)}
-        </a>
-      </p>
-      <p class="mt-4 text-xs uppercase tracking-[0.2em] text-gold/80 transition-colors group-hover:text-gold">Mehr erfahren</p>
+      <div class="min-w-0">
+        <h3 class="font-display text-lg text-cream">
+          <!-- The name button's ::after stretches over the whole card
+               (after:absolute after:inset-0, the article is the
+               positioning context) — clicking anywhere on the card hits
+               the button. A real <button> (like the Galerie cards) gets
+               native Enter/Space support, unlike role="button" on the
+               article, which would also hide the email link from
+               screen readers ("children presentational"). -->
+          <button
+            type="button"
+            class="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            data-member-index="${index}"
+            aria-haspopup="dialog"
+          >
+            ${escapeHtml(member.role)}: ${escapeHtml(member.name)}
+          </button>
+        </h3>
+        <p class="mt-1 text-sm">
+          <!-- relative z-10 keeps the link clickable above the button's
+               stretched ::after overlay -->
+          <a
+            class="relative z-10 text-gold transition-colors hover:text-cream"
+            href="mailto:${escapeHtml(member.email)}"
+          >
+            ${escapeHtml(member.email)}
+          </a>
+        </p>
+        <p class="mt-3 text-xs uppercase tracking-[0.2em] text-gold/80 transition-colors group-hover:text-gold">Mehr erfahren</p>
+      </div>
     </article>
   `
 }
