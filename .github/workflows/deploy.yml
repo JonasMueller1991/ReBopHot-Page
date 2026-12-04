@@ -2,7 +2,7 @@
 #
 # One-time setup: repo Settings → Pages → Source must be set to
 # "GitHub Actions". The site then goes live on every push to main at
-# https://jonasmueller1991.github.io/ReBopHot-Page/
+# https://rebophot.de/ (custom domain; www.rebophot.de redirects there).
 name: Deploy to GitHub Pages
 
 on:
