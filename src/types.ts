@@ -25,8 +25,9 @@ export type InstrumentKey =
 /** One band member, as shown on the "Band" page. */
 export interface BandMember {
   name: string
-  role: string
   /** Instrument or voice, e.g. "Gesang" or "Tenor Sax." */
+  role: string
+  /** The member's contact address, e.g. "Ilse@ReBopHot.de" */
   email: string
   /** Which instrument glyph to show on the card and modal */
   instrument: InstrumentKey

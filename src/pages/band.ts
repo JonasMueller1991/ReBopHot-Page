@@ -52,11 +52,13 @@ function memberCard(member: BandMember, index: number): string {
       class="relative flex w-full cursor-pointer overflow-hidden rounded-lg border border-gold/40 bg-stage-soft text-left shadow-[6px_6px_0_rgba(143,48,41,0.55)] transition-colors hover:border-gold sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
     >
       ${photoHtml}
-      <div class="min-w-0 self-center p-5">
+      <div class="min-w-0 self-center p-5 text-center">
         <!-- The instrument glyph doubles as the card's visual anchor —
-             about half the width of the text column. -->
+             about half the width of the text column. block lets mx-auto
+             center it (auto margins are inert on inline elements) and
+             lifts it off the text baseline. -->
         <div class="text-gold" aria-hidden="true">
-          ${instrumentIcon(member.instrument, 'h-28 w-28')}
+          ${instrumentIcon(member.instrument, 'mx-auto block h-28 w-28')}
         </div>
         <h3 class="mt-3 font-display text-lg text-cream">
           <!-- The name button's ::after stretches over the whole card
@@ -72,9 +74,14 @@ function memberCard(member: BandMember, index: number): string {
             data-member-index="${index}"
             aria-haspopup="dialog"
           >
-            ${escapeHtml(member.role)}: ${escapeHtml(member.name)}
+            ${escapeHtml(member.name)}
           </button>
         </h3>
+        <!-- The instrument/voice as its own line — a small gold
+             subtitle under the name, mirroring the modal. -->
+        <p class="mt-1 text-sm tracking-[0.15em] text-gold uppercase">
+          ${escapeHtml(member.role)}
+        </p>
         <p class="mt-1 text-sm">
           <!-- relative z-10 keeps the link clickable above the button's
                stretched ::after overlay -->
@@ -154,8 +161,12 @@ function openMemberModal(member: BandMember): void {
   }
 
   // The instrument glyph — a size up from the card version, about
-  // half the width of the modal's text column.
-  instrument.innerHTML = instrumentIcon(member.instrument, 'mx-auto h-44 w-44')
+  // half the width of the modal's text column. block makes the
+  // mx-auto effective: auto margins are inert on inline elements.
+  instrument.innerHTML = instrumentIcon(
+    member.instrument,
+    'mx-auto block h-44 w-44',
+  )
 
   role.textContent = member.role
   name.textContent = member.name
