@@ -200,20 +200,17 @@ export const events: BandEvent[] = [
     title: 'Hügelswing beim Weingut Klenert',
     location: 'Kraichtal, Karlsruher Str. 33',
     time: 'ab 18.00h',
-    tentative: false,
   },
   {
     date: '2027-08-08',
     title: 'Klosterfest',
     location: 'Bad Herrenalb',
     time: 'ab 17.00h',
-    tentative: false,
   },
   {
     date: '2027-06-26',
     title: 'Das Naturfreundehaus',
     location: 'Unterer Legel 1b · 76287 Rheinstetten',
-    tentative: false,
   },
   {
     date: '2027-05-01',
