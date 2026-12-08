@@ -216,8 +216,7 @@ export const events: BandEvent[] = [
     date: '2027-05-01',
     title: 'Kulturfest Nordweststadt',
     location: 'Karlsruhe',
-    time: 'ab 17.00h',
-    tentative: true,
+    time: 'ab 17.00h'
   },
   {
     date: '2026-10-28',
